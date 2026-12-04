@@ -19,12 +19,12 @@
 
 \begin{abstract}
 This project investigates the double descent phenomenon in
-linear regression. We study how training and test errors
+linear regression. I studied how training and test errors
 change as the number of features increases, with particular
 attention to the interpolation threshold.
-We implement least squares and ridge regression using
+I implement least squares and ridge regression using
 NumPy and evaluate them on synthetic regression data and
-the California Housing dataset. We also examine the
+the California Housing dataset. I also examine the
 effects of regularization, label noise, and random variation
 across experimental runs.
 \end{abstract}
@@ -49,7 +49,7 @@ and may decrease again when the model becomes
 overparameterized.
 The objective of this project is to investigate this
 behavior in linear regression through numerical experiments.
-We focus on three research questions:
+I focus on three research questions:
 \begin{enumerate}
     \item How does test error change when the number of
     features increases relative to the number of
@@ -60,7 +60,7 @@ We focus on three research questions:
     influence the double descent phenomenon?
 \end{enumerate}
 
-We study these questions using synthetic regression data
+I study these questions using synthetic regression data
 and the California Housing dataset.
 
 \section{Theoretical Background}
@@ -92,7 +92,7 @@ prediction error:
 \end{equation}
 When the system is overparameterized, there may be
 multiple solutions that fit the training data exactly.
-We use the Moore-Penrose pseudoinverse to obtain
+I use the Moore-Penrose pseudoinverse to obtain
 a minimum-norm least-squares solution:
 \begin{equation}
     \hat{w}_{LS} = X^{+}y.
@@ -121,7 +121,7 @@ The corresponding solution is
     =
     (X^\top X + \alpha I)^{-1}X^\top y.
 \end{equation}
-In our implementation, we solve the corresponding
+In our implementation, I solve the corresponding
 linear system numerically instead of explicitly
 computing the matrix inverse.
 Regularization discourages very large coefficients
@@ -147,7 +147,7 @@ This second decrease is the defining feature of
 the double descent phenomenon.
 
 \subsection{Evaluation Metric}
-We evaluate prediction performance using mean
+I evaluate prediction performance using mean
 squared error (MSE):
 \begin{equation}
     \mathrm{MSE}
@@ -158,7 +158,7 @@ squared error (MSE):
 \end{equation}
 where $m$ is the number of observations
 in the evaluated dataset.
-We report training MSE to measure how well
+I report training MSE to measure how Ill
 the model fits the training observations,
 and test MSE to evaluate generalization
 to unseen observations.
@@ -166,10 +166,10 @@ to unseen observations.
 \section{Experimental Methodology}
 This section describes the implementation, datasets,
 experimental settings, and evaluation procedure.
-All experiments were implemented in Python using NumPy
+All experiments Ire implemented in Python using NumPy
 for numerical computations. Scikit-learn was used for
 dataset loading, preprocessing, and data splitting.
-The regression algorithms themselves were implemented
+The regression algorithms themselves Ire implemented
 from scratch.
 
 \subsection{Regression Implementations}
@@ -182,7 +182,7 @@ Ridge regression was implemented by solving
 \begin{equation}
     (X^\top X+\alpha I)\hat{w}_{Ridge}=X^\top y.
 \end{equation}
-Both implementations were checked against reference
+Both implementations Ire checked against reference
 numerical implementations in underparameterized
 and overparameterized settings.
 
@@ -197,7 +197,7 @@ Targets follow the linear model
 \end{equation}
 where $w^*$ is the true coefficient vector and
 $\varepsilon$ represents Gaussian label noise.
-We considered two signal structures.
+I considered two signal structures.
 \textbf{Sparse signal:}
 Only the first 20 coefficients of $w^*$ are
 nonzero. The remaining features contain no
@@ -207,7 +207,7 @@ All coefficients are randomly generated and
 the coefficient vector is normalized to have
 unit Euclidean norm.
 For the main synthetic double descent experiments,
-we used 80 training observations and 500 test
+I used 80 training observations and 500 test
 observations.
 The feature dimension was varied while keeping
 the training sample size fixed.
@@ -219,24 +219,24 @@ noise standard deviation was 0.5.
 To investigate the sensitivity of the results
 to randomness, the dense-signal experiment
 was repeated using 10 random seeds.
-We summarized the resulting test errors using
+I summarized the resulting test errors using
 the mean and median across runs.
-We also examined the effect of label noise
+I also examined the effect of label noise
 using standard deviations of 0.1, 0.5, and 1.0.
-For this experiment, we compared feature
+For this experiment, I compared feature
 dimensions 40, 80, 120, and 300 while keeping
 the random seed fixed.
 This noise comparison is exploratory and does
 not measure variability across different seeds.
 
 \subsection{California Housing Dataset}
-For the real-world experiment, we used the
+For the real-world experiment, I used the
 California Housing regression dataset,
 which contains eight original input features.
-We constructed a subset containing 100 training
+I constructed a subset containing 100 training
 observations, 30 validation observations, and
 500 test observations.
-The remaining observations were not used.
+The remaining observations Ire not used.
 Feature standardization was performed using
 the training set statistics. The resulting
 transformation was then applied to validation
@@ -247,15 +247,15 @@ scaling parameters.
 
 \subsection{Random Fourier Features}
 Because the original California Housing dataset
-has only eight input features, we used Random
+has only eight input features, I used Random
 Fourier Features to increase model complexity.
-The transformed features were computed as
+The transformed features Ire computed as
 \begin{equation}
     Z = \cos(XW+b),
 \end{equation}
 where $W$ is a randomly generated projection
 matrix and $b$ contains random phase offsets.
-We generated up to 300 transformed features
+I generated up to 300 transformed features
 and varied the number of features included
 in each regression model.
 The training sample size remained fixed at 100,
@@ -270,7 +270,7 @@ Ridge regularization was evaluated using
 a fixed parameter $\alpha=1$ and through
 validation-based hyperparameter selection.
 For the California Housing experiments,
-the candidate values were
+the candidate values Ire
 \begin{equation}
     \alpha \in
     \{0.01,\ 0.1,\ 1,\ 10,\ 100\}.
@@ -285,19 +285,19 @@ The test set was not used directly
 for selecting the regularization parameter.
 
 \subsection{Evaluation Procedure}
-We measured training and test mean squared
+I measured training and test mean squared
 error as functions of feature dimension.
-For least squares, we examined the behavior
+For least squares, I examined the behavior
 of test error near the interpolation threshold
 and in the overparameterized regime.
-We also compared least squares with ridge
+I also compared least squares with ridge
 regression to investigate whether regularization
 reduced the interpolation peak.
-Random seeds were fixed where appropriate
+Random seeds Ire fixed where appropriate
 to make individual experimental runs reproducible.
 
 \section{Synthetic Experimental Results}
-We first investigated double descent using synthetic
+I first investigated double descent using synthetic
 Gaussian regression data. The experiments considered
 both sparse and dense signal structures, with the
 number of training observations fixed at $n=80$.
@@ -334,7 +334,7 @@ These results provide a clear example of the
 double descent phenomenon.
 
 \subsection{Comparison with Ridge Regression}
-We compared the minimum-norm least squares solution
+I compared the minimum-norm least squares solution
 with ridge regression using a fixed regularization
 parameter $\alpha=1$.
 
@@ -359,7 +359,7 @@ in this experiment.
 
 \subsection{Repeated Experiments}
 To investigate whether the observed behavior
-depends on a particular random sample, we
+depends on a particular random sample, I
 repeated the dense-signal experiment using
 10 different random seeds.
 
@@ -387,7 +387,7 @@ This suggests that the extreme instability is
 concentrated near the interpolation threshold.
 
 \subsection{Effect of Label Noise}
-We also examined label noise with standard
+I also examined label noise with standard
 deviations of $0.1$, $0.5$, and $1.0$.
 
 \begin{figure}[htbp]
@@ -428,10 +428,10 @@ the underlying signal and the features included
 in the model.
 
 \section{California Housing Experimental Results}
-We investigated whether double descent also appears
+I investigated whether double descent also appears
 when using a real-world regression dataset.
 The California Housing dataset contains eight original
-input features. We used Random Fourier Features (RFF)
+input features. I used Random Fourier Features (RFF)
 to construct higher-dimensional representations.
 The training sample size was fixed at $n=100$, while
 the number of transformed features increased from
@@ -469,7 +469,7 @@ decrease in error, but not an improvement
 beyond the best underparameterized model.
 
 \subsection{Least Squares versus Ridge Regression}
-We compared least squares with Ridge Regression
+I compared least squares with Ridge Regression
 using a fixed regularization parameter $\alpha=1$.
 
 \begin{figure}[htbp]
@@ -492,9 +492,9 @@ can substantially reduce the instability
 associated with interpolation.
 
 \subsection{Validation-Based Ridge Tuning}
-We also selected the Ridge regularization
+I also selected the Ridge regularization
 parameter separately for each feature dimension.
-The candidate values were
+The candidate values Ire
 $\{0.01,0.1,1,10,100\}$.
 The best value was selected using validation
 MSE, and the selected model was evaluated
@@ -517,14 +517,14 @@ $0.69$, compared with approximately $0.67$
 for fixed $\alpha=1$.
 Although the validation-selected parameter
 did not achieve a lower test error at this
-particular dimension, it was selected without
+particular dimension it was selected without
 using test-set information.
 At $d=300$, the validation-selected model
 achieved a test MSE of approximately $0.82$.
 These results demonstrate that validation-based
 selection provides a systematic method for
 choosing regularization strength, although
-it does not guarantee the lowest test error
+it does not guarantee the loIst test error
 for every particular dataset split.
 
 \subsection{Comparison with Synthetic Experiments}
@@ -558,7 +558,7 @@ the underlying data and feature representation.
 
 \section{Discussion}
 The experiments demonstrate that the relationship
-between model complexity and generalization error
+betIen model complexity and generalization error
 is not always described by the classical
 bias-variance trade-off.
 In both the synthetic dense-signal experiment
@@ -640,7 +640,7 @@ several limitations should be considered.
     its statistical reliability.
     \item \textbf{Validation set size.}
     Ridge hyperparameters for California
-    Housing were selected using only
+    Housing Ire selected using only
     30 validation observations.
     This may make parameter selection
     sensitive to the particular split.
@@ -651,7 +651,7 @@ several limitations should be considered.
     projections or kernel settings
     may change the error curves.
     \item \textbf{Finite feature range.}
-    We investigate only selected
+    I investigate only selected
     feature dimensions. The results
     do not establish how test error
     would behave at arbitrarily
